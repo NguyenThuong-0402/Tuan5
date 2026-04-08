@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+ 
+  db-wp:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wp_user
+      MYSQL_PASSWORD: wp_password
+
+ 
+  wordpress:
+    image: wordpress:latest
+    restart: always
+    ports:
+      - "8082:80"       
+    environment:
+      WORDPRESS_DB_HOST: db-wp        
+      WORDPRESS_DB_USER: wp_user
+      WORDPRESS_DB_PASSWORD: wp_password
+      WORDPRESS_DB_NAME: wordpress_db
+    depends_on:
+      - db-wp

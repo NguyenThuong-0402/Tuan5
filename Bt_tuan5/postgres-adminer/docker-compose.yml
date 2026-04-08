@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+ 
+  db-postgres:
+    image: postgres:15
+    container_name: postgres_c11
+    restart: always
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Dịch vụ Giao diện quản lý Adminer
+  adminer-tool:
+    image: adminer
+    container_name: adminer_c11
+    restart: always
+    ports:
+      - "8083:8080" 
+    depends_on:
+      - db-postgres
+
+volumes:
+  pgdata:

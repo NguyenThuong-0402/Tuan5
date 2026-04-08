@@ -1,0 +1,16 @@
+
+
+services:
+  redis-limited:
+    image: redis:alpine
+    container_name: redis-resource-limit
+    ports:
+      - "6380:6379"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'      # Giới hạn tối đa 50% CPU
+          memory: 512M     # Giới hạn tối đa 512MB RAM
+        reservations:
+          cpus: '0.2'      # Luôn dành sẵn ít nhất 20% CPU
+          memory: 128M     # Luôn dành sẵn ít nhất 128MB RAM

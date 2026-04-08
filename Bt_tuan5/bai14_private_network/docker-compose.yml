@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  container-web:
+    image: nginx:alpine
+    container_name: web-server
+    networks:
+      - my-internal-net
+
+  container-test:
+    image: alpine
+    container_name: test-client
+    stdin_open: true # Giữ terminal mở để mình vào test
+    tty: true
+    networks:
+      - my-internal-net
+
+networks:
+  my-internal-net:
+    driver: bridge
